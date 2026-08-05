@@ -1,5 +1,5 @@
 package brickbreaker.interfaces;
 
 public interface Movable {
-    public void move(int dx, int dy);
+    public void move(double dx, double dy);
 }

@@ -20,7 +20,7 @@ public class Ball implements Drawable, Movable {
     }
 
     @Override
-    public void move(int dx, int dy) {
+    public void move(double dx, double dy) {
         x += dx;
         y += dy;
     }

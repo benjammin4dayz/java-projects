@@ -28,7 +28,7 @@ public class Paddle implements Drawable, Movable {
     }
 
     @Override
-    public void move(int dx, int dy) {
+    public void move(double dx, double dy) {
         if (areaWidth == 0 || areaHeight == 0) {
             throw new IllegalStateException("Invalid bounds");
         }
