@@ -1,4 +1,4 @@
-package BrickBreaker;
+package brickbreaker;
 
 import javax.swing.*;
 

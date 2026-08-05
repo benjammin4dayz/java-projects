@@ -1,8 +1,8 @@
-package BrickBreaker.components;
+package brickbreaker.components;
 
 import java.awt.Graphics;
 
-import BrickBreaker.interfaces.Drawable;
+import brickbreaker.interfaces.Drawable;
 
 public class Brick implements Drawable {
     public int x, y, width, height;

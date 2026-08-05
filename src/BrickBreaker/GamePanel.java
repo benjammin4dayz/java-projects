@@ -1,4 +1,4 @@
-package BrickBreaker;
+package brickbreaker;
 
 import java.awt.Graphics;
 import java.awt.event.*;
@@ -6,7 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
-import BrickBreaker.components.*;
+import brickbreaker.audio.SoundFX;
+import brickbreaker.audio.SoundPlayer;
+import brickbreaker.components.*;
 
 public class GamePanel extends JPanel {
     private static final int BRICK_ROWS = 5;
@@ -56,6 +58,8 @@ public class GamePanel extends JPanel {
 
             ball.move(ball.xDirection * BALL_SPEED, ball.yDirection * BALL_SPEED);
 
+            boolean ballBounced = false, brickDestroyed = false;
+
             for (int i = 0; i < bricks.size(); i++) {
                 Brick brick = bricks.get(i);
                 if (!brick.getIsVisible()) {
@@ -69,17 +73,21 @@ public class GamePanel extends JPanel {
 
                     brick.setIsVisible(false);
                     ball.yDirection *= -1;
+                    brickDestroyed = true;
                     break;
                 }
             }
 
             if (ball.x <= 0 || ball.x + ball.diameter >= getWidth()) {
                 ball.xDirection *= -1;
+                ballBounced = true;
             }
             if (ball.y <= 0) {
                 ball.yDirection *= -1;
+                ballBounced = true;
             } else if (ball.y + ball.diameter >= getHeight()) {
                 System.out.println("Game over!");
+                SoundPlayer.play(SoundFX.GAME_OVER);
                 restartGame();
                 return;
             }
@@ -88,6 +96,13 @@ public class GamePanel extends JPanel {
                     && ball.x <= paddle.x + paddle.width
                     && ball.y + ball.diameter >= paddle.y) {
                 ball.yDirection *= -1;
+                ballBounced = true;
+            }
+
+            if (brickDestroyed) {
+                SoundPlayer.play(SoundFX.BRICK_HIT);
+            } else if (ballBounced) {
+                SoundPlayer.play(SoundFX.BALL_BOUNCE);
             }
 
             repaint();

@@ -1,8 +1,8 @@
-package BrickBreaker.components;
+package brickbreaker.components;
 
 import java.awt.Graphics;
 
-import BrickBreaker.interfaces.*;
+import brickbreaker.interfaces.*;
 
 public class Ball implements Drawable, Movable {
     public int x, y, diameter, xDirection, yDirection;
