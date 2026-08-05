@@ -1,10 +1,12 @@
+package BrickBreaker;
+
 import java.awt.Graphics;
 import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.*;
 
-import components.*;
+import BrickBreaker.components.*;
 
 public class GamePanel extends JPanel {
     private static final int BRICK_ROWS = 5;

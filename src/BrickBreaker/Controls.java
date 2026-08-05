@@ -1,3 +1,5 @@
+package BrickBreaker;
+
 import java.awt.event.*;
 
 public class Controls implements KeyListener {

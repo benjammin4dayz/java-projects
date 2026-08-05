@@ -1,8 +1,10 @@
-package components;
+package BrickBreaker.components;
 
 import java.awt.Graphics;
 
-public class Brick {
+import BrickBreaker.interfaces.Drawable;
+
+public class Brick implements Drawable {
     public int x, y, width, height;
     public boolean isVisible;
 

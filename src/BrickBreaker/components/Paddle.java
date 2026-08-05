@@ -1,8 +1,8 @@
-package components;
+package BrickBreaker.components;
 
 import java.awt.Graphics;
 
-import interfaces.*;
+import BrickBreaker.interfaces.*;
 
 public class Paddle implements Drawable, Movable {
     public int x, y, width, height;

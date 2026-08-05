@@ -1,4 +1,4 @@
-package interfaces;
+package BrickBreaker.interfaces;
 
 import java.awt.Graphics;
 
