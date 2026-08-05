@@ -78,11 +78,18 @@ public class GamePanel extends JPanel {
                 }
             }
 
-            if (ball.x <= 0 || ball.x + ball.diameter >= getWidth()) {
+            if (ball.x <= 0) {
+                ball.x = 0;
+                ball.xDirection *= -1;
+                ballBounced = true;
+            } else if (ball.x <= 0 || ball.x + ball.diameter >= getWidth()) {
+                ball.x = getWidth() - ball.diameter;
                 ball.xDirection *= -1;
                 ballBounced = true;
             }
+
             if (ball.y <= 0) {
+                ball.y = 0;
                 ball.yDirection *= -1;
                 ballBounced = true;
             } else if (ball.y + ball.diameter >= getHeight()) {
@@ -95,7 +102,20 @@ public class GamePanel extends JPanel {
             if (ball.x + ball.diameter >= paddle.x
                     && ball.x <= paddle.x + paddle.width
                     && ball.y + ball.diameter >= paddle.y) {
-                ball.yDirection *= -1;
+
+                double ballCenter = ball.x + ball.diameter / 2.0;
+                double paddleCenter = paddle.x + paddle.width / 2.0;
+
+                double offset = (ballCenter - paddleCenter) / (paddle.width / 2.0);
+
+                if (Math.abs(offset) < 0.2) {
+                    offset = Math.copySign(0.2, offset == 0 ? 1 : offset);
+                }
+
+                offset = Math.max(-0.95, Math.min(0.95, offset));
+
+                ball.xDirection = offset;
+                ball.yDirection = -Math.sqrt(1.0 - offset * offset);
                 ballBounced = true;
             }
 

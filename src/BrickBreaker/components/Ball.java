@@ -5,7 +5,8 @@ import java.awt.Graphics;
 import brickbreaker.interfaces.*;
 
 public class Ball implements Drawable, Movable {
-    public int x, y, diameter, xDirection, yDirection;
+    public int x, y, diameter;
+    public double xDirection, yDirection;
 
     public Ball(int x, int y) {
         this.x = x;
