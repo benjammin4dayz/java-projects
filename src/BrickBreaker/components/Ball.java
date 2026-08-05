@@ -14,6 +14,10 @@ public class Ball implements Drawable, Movable {
         diameter = 15;
         xDirection = 1;
         yDirection = -1;
+
+        double magnitude = Math.sqrt(xDirection * xDirection + yDirection * yDirection);
+        xDirection /= magnitude;
+        yDirection /= magnitude;
     }
 
     public void draw(Graphics g) {
